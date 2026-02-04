@@ -6,6 +6,8 @@ from player import Player
 from circleshape import *
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from logger import log_event
+import sys
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -34,6 +36,12 @@ def main():
         game_clock.tick(60)
         dt = game_clock.tick(60)/1000
         updatable.update(dt)
+        for rock in asteroids:
+            collide = rock.collides_with(player)
+            if collide==True:
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
         for each in drawable:
             each.draw(screen)
         pygame.display.flip()
